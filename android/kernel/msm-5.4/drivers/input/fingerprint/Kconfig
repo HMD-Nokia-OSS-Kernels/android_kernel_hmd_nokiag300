@@ -1,0 +1,13 @@
+#
+#Fingerprint
+#
+menuconfig INPUT_FINGERPRINT
+       tristate "Fingerprint Config Choosen"
+	   default y
+	   help
+	   Say Y to can config fingerprint manufacturer
+
+source "drivers/input/fingerprint/silead/Kconfig"
+source "drivers/input/fingerprint/cdfingerfp/Kconfig"
+source "drivers/input/fingerprint/fpr_FingerprintCard/Kconfig"
+source "drivers/input/fingerprint/fpsensor/Kconfig"
