@@ -1057,9 +1057,19 @@ silfp_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
     case SIFP_IOC_INIT:
         silfp_netlink_reinit(fp_dev);
         LOG_MSG_DEBUG(INFO_LOG, "SIFP_IOC_INIT");
+        //shangfei modify for fp version 2021-08-27 begin
+        LOG_MSG_DEBUG(INFO_LOG, "now we write 'unknown1' to fp_version\n");
+        memset(fp_version,0,sizeof(fp_version));
+        snprintf(fp_version, sizeof(fp_version),"%s","unknown1");
+        //shangfei modify for fp version 2021-08-27 end
         retval = silfp_resource_init(fp_dev,&silfp_dev_init_d);
         LOG_MSG_DEBUG(INFO_LOG, "SIFP_IOC_INIT silfp_resource_init=%d", retval);
         if (copy_to_user((void __user *)arg, (void *)&silfp_dev_init_d, sizeof(struct fp_dev_init_t))) {
+            //shangfei modify for fp version 2021-08-27 begin
+            LOG_MSG_DEBUG(INFO_LOG, "now we write 'unknown2' to fp_version\n");
+            memset(fp_version,0,sizeof(fp_version));
+            snprintf(fp_version, sizeof(fp_version),"%s","unknown2");
+            //shangfei modify for fp version 2021-08-27 end
             retval = -EFAULT;
         }
         g_fp_dev = fp_dev;

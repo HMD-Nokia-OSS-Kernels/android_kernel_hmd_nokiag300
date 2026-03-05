@@ -160,9 +160,16 @@ void fts_tp_state_recovery(struct fts_ts_data *ts_data)
 int fts_reset_proc(int hdelayms)
 {
     FTS_DEBUG("tp reset");
-    gpio_direction_output(fts_data->pdata->reset_gpio, 0);
-    msleep(1);
-    gpio_direction_output(fts_data->pdata->reset_gpio, 1);
+    if (fts_data->pdata == NULL)
+    {
+        FTS_ERROR("fts_data->pdata == NULL");
+        return 0;
+    } else {
+        gpio_direction_output(fts_data->pdata->reset_gpio, 0);
+        msleep(1);
+        gpio_direction_output(fts_data->pdata->reset_gpio, 1);
+    }
+    
     if (hdelayms) {
         msleep(hdelayms);
     }
@@ -174,7 +181,13 @@ EXPORT_SYMBOL(fts_reset_proc);
 int fts_reset_off(int hdelayms)
 {
     FTS_DEBUG("tp reset off");
-    gpio_direction_output(fts_data->pdata->reset_gpio, 0);
+    if (fts_data->pdata == NULL)
+    {
+        FTS_ERROR("fts_data->pdata == NULL");
+        return 0;
+    } else {
+        gpio_direction_output(fts_data->pdata->reset_gpio, 0);
+    }
     if (hdelayms) {
         msleep(hdelayms);
     }
